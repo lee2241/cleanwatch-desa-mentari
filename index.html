@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#123c3a" />
+    <meta name="description" content="CleanWatch field dashboard for litter observations and community reports in Desa Mentari." />
+    <title>CleanWatch Desa Mentari</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#overview" aria-label="CleanWatch home">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span><strong>CleanWatch</strong><small>DESA MENTARI</small></span>
+        </a>
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="nav-list" aria-label="Sections">
+          <button class="nav-link is-active" type="button" data-view="overview"><span aria-hidden="true">◫</span> Overview</button>
+          <button class="nav-link" type="button" data-view="observe"><span aria-hidden="true">◎</span> New observation</button>
+          <button class="nav-link" type="button" data-view="report"><span aria-hidden="true">⚑</span> Report litter</button>
+          <button class="nav-link" type="button" data-view="records"><span aria-hidden="true">▤</span> Records &amp; sites</button>
+        </nav>
+        <div class="sidebar-note">
+          <span class="note-icon" aria-hidden="true">◉</span>
+          <strong>Field prototype</strong>
+          <p>Records are saved in this browser. Export a backup to share them with your team.</p>
+        </div>
+      </aside>
+
+      <div class="content-shell">
+        <header class="topbar">
+          <div><span class="eyebrow">COMMUNITY CLEANLINESS</span><span class="topbar-divider">/</span><span id="current-section">Overview</span></div>
+          <span class="location-pill"><span aria-hidden="true">●</span> Desa Mentari, PJ</span>
+        </header>
+        <main id="main">
+          <section class="view is-active" id="overview" aria-labelledby="overview-title">
+            <div class="page-heading">
+              <div><p class="eyebrow accent">MONITORING DASHBOARD</p><h1 id="overview-title">A clearer view of cleaner spaces.</h1><p>Track litter hotspots, bin conditions, and reports across selected community sites.</p></div>
+              <button class="button primary" type="button" data-go="observe">+ Add observation</button>
+            </div>
+            <div class="notice" role="note"><span aria-hidden="true">ⓘ</span><p><strong>Browser-local data.</strong> This prototype has no shared database. Each device keeps its own entries until you export and combine backups.</p></div>
+            <div class="metric-grid" aria-label="Monitoring summary">
+              <article class="metric-card"><span>Observations logged</span><strong id="metric-observations">0</strong><small>Field visits recorded</small></article>
+              <article class="metric-card"><span>Sites monitored</span><strong id="metric-sites">0</strong><small>With at least one visit</small></article>
+              <article class="metric-card"><span>Average severity</span><strong id="metric-severity">—</strong><small>0 clean · 4 heavy</small></article>
+              <article class="metric-card"><span>Open reports</span><strong id="metric-reports">0</strong><small>Awaiting follow-up</small></article>
+            </div>
+            <div class="dashboard-grid">
+              <section class="panel" aria-labelledby="hotspots-title">
+                <div class="panel-heading"><div><p class="eyebrow">SITE STATUS</p><h2 id="hotspots-title">Monitoring sites</h2></div><button class="text-button" type="button" data-go="records">Manage sites</button></div>
+                <div id="hotspots" class="hotspot-list"></div>
+              </section>
+              <section class="panel" aria-labelledby="trend-title">
+                <div class="panel-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h2 id="trend-title">Last six weeks</h2></div></div>
+                <p class="chart-caption">Average litter severity per week</p>
+                <div id="trend-chart" class="trend-chart" role="img" aria-label="No observation data yet"></div>
+                <div class="chart-legend"><span class="legend-swatch"></span> Severity score, 0–4</div>
+              </section>
+            </div>
+            <section class="panel recent-panel" aria-labelledby="recent-title">
+              <div class="panel-heading"><div><p class="eyebrow">FIELD LOG</p><h2 id="recent-title">Recent observations</h2></div><button class="text-button" type="button" data-go="records">View all records</button></div>
+              <div id="recent-observations"></div>
+            </section>
+          </section>
+
+          <section class="view" id="observe" aria-labelledby="observe-title" hidden>
+            <div class="page-heading compact"><div><p class="eyebrow accent">FIELD MONITORING</p><h1 id="observe-title">Log an observation</h1><p>Record what you see at a waste collection point or pedestrian area.</p></div></div>
+            <div class="form-layout">
+              <form id="observation-form" class="panel form-panel">
+                <div class="form-grid">
+                  <label>Monitoring site <span class="required">*</span><select name="siteId" id="observation-site" required></select></label>
+                  <label>Observation date <span class="required">*</span><input name="date" type="date" required /></label>
+                  <label>Litter severity <span class="required">*</span><select name="severity" required><option value="">Choose a score</option><option value="0">0 — Clean</option><option value="1">1 — Trace litter</option><option value="2">2 — Light litter</option><option value="3">3 — Moderate litter</option><option value="4">4 — Heavy litter</option></select></label>
+                  <label>Bin fill level <span class="optional">optional</span><input name="binFill" type="number" min="0" max="100" step="1" placeholder="0–100%" /></label>
+                </div>
+                <fieldset><legend>Waste observed <span class="optional">select any</span></legend><div class="check-grid"><label><input type="checkbox" name="waste" value="Food waste" /> Food waste</label><label><input type="checkbox" name="waste" value="Plastic" /> Plastic</label><label><input type="checkbox" name="waste" value="Bulky items" /> Bulky items</label><label><input type="checkbox" name="waste" value="Other" /> Other</label></div></fieldset>
+                <label>Notes <span class="optional">optional</span><textarea name="notes" rows="4" maxlength="1000" placeholder="Describe the location, bin condition, or anything that needs attention."></textarea></label>
+                <button class="button primary" type="submit">Save observation</button>
+              </form>
+              <aside class="helper-card"><span class="helper-symbol" aria-hidden="true">◎</span><h2>Consistent scores help.</h2><p>Use the same viewpoint each week when comparing a site. Keep notes factual, and avoid including residents’ personal details.</p><div class="severity-guide"><span>0 Clean</span><span>1 Trace</span><span>2 Light</span><span>3 Moderate</span><span>4 Heavy</span></div></aside>
+            </div>
+          </section>
+
+          <section class="view" id="report" aria-labelledby="report-title" hidden>
+            <div class="page-heading compact"><div><p class="eyebrow accent">COMMUNITY REPORTING</p><h1 id="report-title">Report a litter issue</h1><p>Flag a problem so the monitoring team can follow up during its next review.</p></div></div>
+            <div class="form-layout">
+              <form id="report-form" class="panel form-panel">
+                <div class="notice inline" role="note"><span aria-hidden="true">ⓘ</span><p>This report is saved only on this device. For community-wide reporting, the team must connect a shared database before posting a QR code.</p></div>
+                <div class="form-grid"><label>Site <span class="required">*</span><select name="siteId" id="report-site" required></select></label><label>Issue type <span class="required">*</span><select name="type" required><option value="">Choose an issue</option><option>Overflowing bin</option><option>Litter on walkway</option><option>Food waste</option><option>Bulky waste</option><option>Other</option></select></label></div>
+                <label>What did you notice? <span class="required">*</span><textarea name="description" rows="5" maxlength="1000" minlength="5" required placeholder="Describe what happened and where you saw it."></textarea></label>
+                <button class="button primary" type="submit">Save report</button>
+              </form>
+              <aside class="helper-card"><span class="helper-symbol" aria-hidden="true">⚑</span><h2>Make reports useful.</h2><p>Describe the issue and nearby landmark. Avoid names, phone numbers, faces, or other personal information.</p></aside>
+            </div>
+          </section>
+
+          <section class="view" id="records" aria-labelledby="records-title" hidden>
+            <div class="page-heading compact"><div><p class="eyebrow accent">PROJECT RECORDS</p><h1 id="records-title">Records &amp; sites</h1><p>Review entries, add monitoring sites, and export data for the team’s cleanliness report.</p></div></div>
+            <div class="records-grid">
+              <section class="panel" aria-labelledby="all-observations-title"><div class="panel-heading"><div><p class="eyebrow">FIELD LOG</p><h2 id="all-observations-title">Observations</h2></div><button id="export-observations" class="text-button" type="button">Export CSV</button></div><div id="all-observations" class="scroll-table"></div></section>
+              <section class="panel" aria-labelledby="all-reports-title"><div class="panel-heading"><div><p class="eyebrow">COMMUNITY INPUT</p><h2 id="all-reports-title">Reports</h2></div><button id="export-reports" class="text-button" type="button">Export CSV</button></div><div id="all-reports" class="scroll-table"></div></section>
+            </div>
+            <div class="records-bottom">
+              <section class="panel" aria-labelledby="sites-title"><div class="panel-heading"><div><p class="eyebrow">MONITORING MAP</p><h2 id="sites-title">Sites</h2></div></div><p class="subtle">The starter sites are placeholders. Add your selected locations after the initial site assessment.</p><div id="site-list" class="site-list"></div><form id="site-form" class="inline-form"><label class="sr-only" for="site-name">New site name</label><input id="site-name" name="name" type="text" maxlength="80" required placeholder="e.g. Bin point near main walkway" /><button class="button secondary" type="submit">Add site</button></form></section>
+              <section class="panel" aria-labelledby="backup-title"><div class="panel-heading"><div><p class="eyebrow">DATA PORTABILITY</p><h2 id="backup-title">Backup &amp; combine</h2></div></div><p class="subtle">Export a JSON backup from each device. Importing one merges entries using their unique IDs.</p><div class="backup-actions"><button id="export-backup" class="button secondary" type="button">Download backup</button><label class="button ghost" for="import-backup">Import backup</label><input id="import-backup" type="file" accept="application/json,.json" hidden /></div></section>
+            </div>
+          </section>
+        </main>
+        <footer class="footer"><span>CleanWatch Desa Mentari · Community litter monitoring</span><span>Prototype · Browser-local storage</span></footer>
+      </div>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
